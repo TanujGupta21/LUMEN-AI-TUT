@@ -85,7 +85,7 @@ export function HomePage() {
                   variant="primary"
                   size="lg"
                   rightIcon={<ArrowRight className="h-4 w-4" />}
-                  onClick={() => navigate('/dashboard')}
+                  onClick={() => navigate('/upload')}
                 >
                   Start Learning
                 </Button>
@@ -288,7 +288,7 @@ export function HomePage() {
                   variant="primary"
                   size="lg"
                   rightIcon={<ArrowRight className="h-4 w-4" />}
-                  onClick={() => navigate('/dashboard')}
+                  onClick={() => navigate('/upload')}
                 >
                   Get Started for Free
                 </Button>

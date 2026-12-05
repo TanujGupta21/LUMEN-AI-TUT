@@ -171,6 +171,14 @@ export function MaterialsPage() {
       if (expandedDocId === docId) setExpandedDocId(null)
       toast.success(`Removed ${filename}`)
       await loadData()
+      try {
+        const latestConcepts = await api.getConcepts(student.id)
+        if (latestConcepts.concepts.length === 0) {
+          localStorage.removeItem(`lumen_study_progress_${student.id}`)
+        }
+      } catch {
+        // ignore
+      }
       window.dispatchEvent(new Event('lumen-progress-updated'))
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Failed to remove file')
@@ -184,6 +192,7 @@ export function MaterialsPage() {
       setExpandedDocId(null)
       setDocuments([])
       setConcepts([])
+      localStorage.removeItem(`lumen_study_progress_${student.id}`)
       window.dispatchEvent(new Event('lumen-progress-updated'))
       toast.success('All existing materials removed. Ready for a fresh topic!')
     } catch (err) {

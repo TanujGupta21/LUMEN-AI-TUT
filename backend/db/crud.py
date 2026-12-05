@@ -133,6 +133,9 @@ def delete_document(db: Session, student_id: int, doc_id: int) -> bool:
             synchronize_session=False
         )
 
+    db.query(StudyPlan).filter(StudyPlan.student_id == student_id).delete(
+        synchronize_session=False
+    )
     db.delete(doc)
     db.commit()
     return True
@@ -494,6 +497,13 @@ def save_study_plan(db: Session, student_id: int, plan_items: list[dict[str, Any
     return plan
 
 
+def invalidate_study_plans(db: Session, student_id: int) -> None:
+    db.query(StudyPlan).filter(StudyPlan.student_id == student_id).delete(
+        synchronize_session=False
+    )
+    db.commit()
+
+
 def get_latest_study_plan(db: Session, student_id: int) -> Optional[dict[str, Any]]:
     plan = (
         db.query(StudyPlan)
@@ -507,6 +517,26 @@ def get_latest_study_plan(db: Session, student_id: int) -> Optional[dict[str, An
         items = json.loads(plan.plan_json)
     except json.JSONDecodeError:
         items = []
+
+    # Ensure cached plan doesn't reference deleted concepts or deleted documents
+    active_concepts = {
+        c.name.strip().lower()
+        for c in db.query(Concept.name).filter(Concept.student_id == student_id).all()
+    }
+    if not active_concepts:
+        return None
+    active_docs = {
+        d.filename.strip().lower()
+        for d in db.query(Document.filename).filter(Document.student_id == student_id).all()
+    }
+    for item in items:
+        c_name = str(item.get("concept", "")).strip().lower()
+        doc_name = str(item.get("study_from_doc", "")).strip().lower()
+        if c_name and c_name not in active_concepts:
+            return None
+        if doc_name and doc_name != "uploaded notes" and doc_name not in active_docs:
+            return None
+
     return {
         "id": plan.id,
         "student_id": plan.student_id,

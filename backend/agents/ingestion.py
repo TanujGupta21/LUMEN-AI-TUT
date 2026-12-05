@@ -197,6 +197,7 @@ def process_document_pipeline(
         chunk_count = store.add_chunks(chunks, embeddings)
 
         crud.update_document_status(db=db, doc_id=doc_id, status="ready")
+        crud.invalidate_study_plans(db=db, student_id=student_id)
         logger.info(
             "IngestionAgent completed doc_id=%s chunks=%d concepts_added=%d",
             doc_id,

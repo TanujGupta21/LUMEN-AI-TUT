@@ -74,7 +74,7 @@ export function LandingNavbar() {
               Login
             </Button>
           </Link>
-          <Button variant="primary" size="sm" onClick={() => navigate('/dashboard')}>
+          <Button variant="primary" size="sm" onClick={() => navigate('/upload')}>
             Get Started
           </Button>
         </div>
@@ -132,7 +132,7 @@ export function LandingNavbar() {
                   className="w-full"
                   onClick={() => {
                     setMobileOpen(false)
-                    navigate('/dashboard')
+                    navigate('/upload')
                   }}
                 >
                   Get Started
