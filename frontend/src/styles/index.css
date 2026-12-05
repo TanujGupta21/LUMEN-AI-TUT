@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-primary: #F3F8F5;
+    --bg-card: #FFFFFF;
+    --accent-primary: #10855B;
+    --accent-secondary: #0D9488;
+    --text-primary: #0F2419;
+    --text-muted: #4B6858;
+    --glass-paper: #F8FCF9;
+    --glass-ink: #0F2419;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    background-color: #F3F8F5;
+    color: #0F2419;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Soft botanical Liquid Glass overrides & 60fps GPU glass surface */
+.lumen-liquid-glass {
+  isolation: isolate;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(246, 252, 248, 0.72) 55%,
+    rgba(236, 247, 241, 0.78) 100%
+  );
+  backdrop-filter: blur(14px) saturate(1.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.45);
+  border: 1px solid rgba(211, 228, 217, 0.9);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(16, 133, 91, 0.1),
+    inset 1px 0 1px rgba(255, 255, 255, 0.65),
+    0 12px 28px -14px rgba(15, 36, 25, 0.14);
+}
+
+.lumen-liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.05) 38%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ps-glass__rim {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--glass-ink, #0F2419) 9%, transparent),
+    inset 0 1px 1.5px color-mix(in srgb, white 78%, transparent),
+    inset 0 -1px 1px color-mix(in srgb, #10855B 12%, transparent),
+    0 12px 32px -14px rgb(15 36 25 / 15%) !important;
+}
+
+.lumen-glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(248, 252, 249, 0.72) 100%
+  );
+  backdrop-filter: blur(12px) saturate(1.35);
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(16, 133, 91, 0.09),
+    0 10px 26px -14px rgba(15, 36, 25, 0.12);
+}
+
+/* Subtle sage scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EBF4EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 133, 91, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 133, 91, 0.42);
+}
+
+/* React Flow light botanical theme overrides */
+.react-flow__controls {
+  background: #FFFFFF;
+  border: 1px solid #D3E4D9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -10px rgba(15, 36, 25, 0.14);
+}
+
+.react-flow__controls-button {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #E3EFE7 !important;
+  color: #4B6858 !important;
+  fill: #4B6858 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #EBF4EE !important;
+  color: #0F2419 !important;
+  fill: #0F2419 !important;
+}
+
+.react-flow__attribution {
+  background: rgba(243, 248, 245, 0.85) !important;
+  color: #4B6858 !important;
+  border-top-left-radius: 8px;
+}
